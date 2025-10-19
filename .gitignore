@@ -4,6 +4,7 @@
 Makefile
 *.tcl
 Testing/
+sgemm
 
 # Build artifacts
 build/
