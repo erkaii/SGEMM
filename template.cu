@@ -112,15 +112,10 @@ void basicSgemm(char transa, char transb, int m, int n, int k, float alpha, cons
     // Your code need only consider the m, n, k, A, B, and C parameters of
     // the function, which provide the matrix sizes (m, n, k) and data
     // (A, B, C).
-
-    //INSERT CODE HERE
-
-
-    // Invoke CUDA kernel -----------------------------------------------------
-
-    //INSERT CODE HERE
     dim3 dimBlock(TILE_SZ_B, TILE_SZ_RATIO, 1);
     dim3 dimGrid((n - 1)/TILE_SZ_B + 1, (m - 1)/TILE_SZ_A + 1, 1);
+
+    // Invoke CUDA kernel -----------------------------------------------------
     mysgemm<<<dimGrid, dimBlock>>>(m, n, k, A, B, C);
 
 }
